@@ -1,0 +1,52 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Cruis'n World",
+  "wikidata": "Q3005567",
+  "system": "N64",
+  "type": "recomp",
+  "project": "Cruis'n World Recomp",
+  "status": "playable",
+  "targets": [
+    "Windows",
+    "Linux"
+  ],
+  "toolchain": "N64recomp",
+  "approach": "Static recompilation via N64Recomp with native F3DEX2 OpenGL 3.3 renderer (up to 4K UHD, 4x MSAA, 60 FPS interpolation, 16:9 widescreen) and Mupen64Plus RSP-HLE audio",
+  "original": {
+    "region": "USA",
+    "revision": "1.0",
+    "serial": "NUS-NCWE-USA",
+    "sha1": "6da1a6a2bda687d50e798d80c342948ad1738202",
+    "crc32": "a123769f",
+    "size": 12582912
+  },
+  "maintainers": [
+    {
+      "name": "Sjikkenjus1313",
+      "link": "https://github.com/Sjikkenjus1313"
+    }
+  ],
+  "help": [
+    "Community playtesting and bug reports",
+    "Controller, joystick, and steering wheel testing",
+    "Custom HD texture packs"
+  ],
+  "links": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/Sjikkenjus1313/cruisn-world-recomp/releases"
+    },
+    {
+      "label": "Issues & Feedback",
+      "url": "https://github.com/Sjikkenjus1313/cruisn-world-recomp/issues"
+    }
+  ],
+  "tags": [
+    "racing",
+    "arcade",
+    "widescreen",
+    "60fps",
+    "4k"
+  ],
+  "notes": "Native Windows x64 and Linux x64 static recompilation of Cruis'n World with F3DEX2 OpenGL 3.3 rendering up to 4K UHD + 4x MSAA, Smooth 60 FPS and Authentic 30 FPS modes, 16:9 widescreen, 4x directional HD texture upscaling, Mupen64Plus RSP-HLE stereo audio, persistent EEPROM saves, gamepad support, and a save-safe Unlockables menu (all 15 tracks including Florida & Moon, Bonus Championship, Car Power Levels 1-5, and all 13 secret vehicles). Part of the road toward a unified Cruis'n Trilogy package alongside Cruis'n USA and Cruis'n Exotica."
+}
