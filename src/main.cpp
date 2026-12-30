@@ -250,7 +250,7 @@ int main(int argc, char** argv) {
     } else if (qol::g_settings.fullscreen) {
         win_flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
     }
-    SDL_Window* win = SDL_CreateWindow("Cruis'n World Recomp v1.00",
+    SDL_Window* win = SDL_CreateWindow("Cruis'n World Recomp v1.01",
                                        SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                                        init_w, init_h, win_flags);
     if (!win) {
@@ -323,6 +323,9 @@ int main(int argc, char** argv) {
         autotest_max_frames = static_cast<uint64_t>(std::max(60, std::atoi(mf)));
     }
     const bool menu_shot_mode = (std::getenv("CW_MENU_SHOT") != nullptr);
+    const bool jb_autotest_mode = (std::getenv("CW_JUKEBOX_AUTOTEST") != nullptr);
+    bool jb_autotest_started = false;
+    auto jb_autotest_tp = std::chrono::steady_clock::now();
     bool menu_shots_done = false;
     uint64_t last_shot_frame = 0;
 
@@ -463,6 +466,39 @@ int main(int argc, char** argv) {
                 painter.text(bx + 9.0f * sc, by + 4.5f * sc, fsz, fps_buf, {120, 255, 190, 255}, true);
             }
             renderer.flush_ui(dw, dh);
+        }
+
+        if (jb_autotest_mode && !jb_autotest_started && cur_scene && gframes >= 90) {
+            jb_autotest_started = true;
+            jb_autotest_tp = std::chrono::steady_clock::now();
+            qol::g_menu.page = qol::MenuState::kPageJukebox;
+            qol::g_menu.jukebox_selected = 7;  // Start at #08 "Cruis'n Shuffle"
+            qol::g_jukebox.active.store(true, std::memory_order_release);
+            qol::g_menu_open.store(true, std::memory_order_release);
+            qol::g_jukebox.request_play_album(7);
+            std::printf("[JukeboxTest] Opened ESC Jukebox & started Playable Album at track #08\n");
+            std::fflush(stdout);
+        }
+        if (jb_autotest_mode && jb_autotest_started) {
+            auto jb_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now() - jb_autotest_tp).count();
+            if (jb_ms >= 8500) {
+                if (cur_scene) {
+                    renderer.begin_ui();
+                    auto pt = renderer.make_ui_painter();
+                    qol::g_menu.render(pt, dw, dh, qol::g_settings, 12345u);
+                    renderer.flush_ui(dw, dh);
+                    std::string full = shot_dir + "/jukebox_album.bmp";
+                    renderer.save_window_screenshot_bmp(full, dw, dh);
+                    std::printf("[JukeboxTest] Saved %s (playing_idx=%d, elapsed_ms=%u)\n",
+                                full.c_str(),
+                                qol::g_jukebox.playing_idx.load(),
+                                qol::g_jukebox.elapsed_ms.load());
+                    std::fflush(stdout);
+                }
+                qol::g_menu.close_menu();
+                break;
+            }
         }
 
         if (menu_shot_mode && !menu_shots_done && cur_scene && gframes >= 145) {
